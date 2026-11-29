@@ -1,0 +1,129 @@
+/* VoiceDukaan Kinetic Motion & Micro-interaction Styles */
+
+:root {
+  --vd-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --vd-ease-tactile: cubic-bezier(0.22, 1, 0.36, 1);
+  --vd-dur-micro: 160ms;
+  --vd-dur-page: 220ms;
+  --vd-dur-card: 440ms;
+}
+
+/* Pointer-reactive subtle surface spotlight (GPU-friendly CSS radial gradient) */
+.vd-spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform var(--vd-dur-micro) var(--vd-ease-tactile),
+    box-shadow var(--vd-dur-micro) var(--vd-ease-tactile),
+    border-color var(--vd-dur-micro) ease;
+}
+
+.vd-spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--pointer-active, 0);
+  transition: opacity 240ms ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(22, 163, 74, 0.08),
+    rgba(18, 55, 42, 0.02) 45%,
+    transparent 75%
+  );
+  z-index: 0;
+}
+
+.vd-spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Dark forest surface spotlight variant */
+.vd-spotlight-forest {
+  position: relative;
+  overflow: hidden;
+}
+
+.vd-spotlight-forest::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--pointer-active, 0);
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(74, 222, 128, 0.16),
+    rgba(22, 163, 74, 0.06) 45%,
+    transparent 75%
+  );
+  z-index: 0;
+}
+
+.vd-spotlight-forest > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Tactile button press feedback without displacing target unpredictably */
+.vd-press {
+  transition:
+    transform 140ms var(--vd-ease-tactile),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.vd-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Masked input focus glow */
+.vd-input {
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.vd-input:focus {
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+}
+
+/* CSS-only fallback breathing animation for VoiceOrb when Canvas or JS loop is bypassed */
+@keyframes vd-orb-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+.vd-orb-fallback {
+  animation: vd-orb-breathe 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vd-spotlight-card::before,
+  .vd-spotlight-forest::before {
+    display: none;
+  }
+
+  .vd-press,
+  .vd-spotlight-card,
+  .vd-input {
+    transition: none !important;
+  }
+
+  .vd-press:active:not(:disabled) {
+    transform: none !important;
+  }
+
+  .vd-orb-fallback {
+    animation: none !important;
+  }
+}

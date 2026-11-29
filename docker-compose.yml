@@ -1,0 +1,20 @@
+services:
+  voicedukaan:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: voicedukaan-app
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_PATH=/app/data/voicedukaan.db
+      # Optional Gemini API key (never required for startup or core functionality)
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - voicedukaan_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  voicedukaan_data:
