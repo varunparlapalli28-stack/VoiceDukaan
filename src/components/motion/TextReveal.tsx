@@ -4,7 +4,6 @@ import {
   MOTION_DURATION,
   MOTION_EASING,
   MOTION_STAGGER,
-  VIEWPORT_ONCE,
 } from '../../lib/motionConfig';
 import { containsIndicScript } from '../../lib/motionUtilities';
 
@@ -45,9 +44,8 @@ export function TextReveal({
       <Tag className={`overflow-hidden ${className}`}>
         <motion.span
           className="inline-block will-change-transform"
-          initial={{ y: '105%', opacity: 0, rotate }}
-          whileInView={{ y: '0%', opacity: 1, rotate: 0 }}
-          viewport={VIEWPORT_ONCE}
+          initial={{ y: '100%', opacity: 0, rotate }}
+          animate={{ y: '0%', opacity: 1, rotate: 0 }}
           transition={{
             duration: MOTION_DURATION.textReveal,
             delay,
@@ -72,9 +70,8 @@ export function TextReveal({
         >
           <motion.span
             className="inline-block"
-            initial={{ y: '110%', opacity: 0, rotate }}
-            whileInView={{ y: '0%', opacity: 1, rotate: 0 }}
-            viewport={VIEWPORT_ONCE}
+            initial={{ y: '105%', opacity: 0, rotate }}
+            animate={{ y: '0%', opacity: 1, rotate: 0 }}
             transition={{
               duration: MOTION_DURATION.textReveal,
               delay: delay + idx * MOTION_STAGGER.words,

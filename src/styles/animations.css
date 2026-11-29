@@ -34,7 +34,8 @@
   z-index: 0;
 }
 
-.vd-spotlight-card > * {
+.vd-spotlight-card > :not(.absolute),
+.vd-spotlight-forest > :not(.absolute) {
   position: relative;
   z-index: 1;
 }
@@ -61,11 +62,6 @@
   z-index: 0;
 }
 
-.vd-spotlight-forest > * {
-  position: relative;
-  z-index: 1;
-}
-
 /* Tactile button press feedback without displacing target unpredictably */
 .vd-press {
   transition:
@@ -89,6 +85,19 @@
 
 .vd-input:focus {
   box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+}
+
+/* Perspective stage for scroll-scrubbed 3D card depth */
+.vd-perspective {
+  perspective: 1100px;
+}
+
+/* Subtle procedural architectural grid background for showcase stages */
+.vd-mesh-grid {
+  background-image:
+    linear-gradient(to right, rgba(74, 222, 128, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(74, 222, 128, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 /* CSS-only fallback breathing animation for VoiceOrb when Canvas or JS loop is bypassed */

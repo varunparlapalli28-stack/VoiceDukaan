@@ -40,6 +40,5 @@
 - [x] Upgrade motion architecture (`src/styles/animations.css`, `src/lib/motionConfig.ts`, `src/lib/motionUtilities.ts`, `src/hooks/*`, `src/components/motion/*`, dimensional Canvas 2D `VoiceOrb`, kinetic `TextReveal`, `AnimatedCounter`, `ScrollReveal`, `ParallaxLayer`, `PageTransition`)
 - [x] Create `Dockerfile` and `docker-compose.yml` exposing port `3000` with persistent SQLite volume
 - [x] Write complete `README.md`
-- [x] Run TypeScript check (`npm run typecheck`), production build (`npm run build`), Vitest suite (`npm test`), and live `http://localhost:3000` HTTP end-to-end checks
+- [x] Run TypeScript check (`npm run typecheck`), production build (`npm run build`), Vitest suite (`npm test` — 20/20 passing), and headless Chrome Playwright visual/ScrollTrigger/WebGL inspection across Desktop (1440×900) and Mobile (390×844)
 - [ ] Live Docker Compose build verification (not executed: `docker` CLI not installed in this Windows environment)
-- [ ] Live Chrome DevTools browser inspection (blocked: Chrome remote debugging `DevToolsActivePort` not enabled on this host)

@@ -9,12 +9,15 @@ import { InventoryPage } from './pages/InventoryPage';
 import { ReportsPage } from './pages/ReportsPage';
 import { SalesPage } from './pages/SalesPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { ShowcasePage } from './pages/ShowcasePage';
 import { VoiceAssistantPage } from './pages/VoiceAssistantPage';
 
 function ActivePageView() {
   const { activePage } = useApp();
 
   switch (activePage) {
+    case 'showcase':
+      return <ShowcasePage />;
     case 'voice':
       return <VoiceAssistantPage />;
     case 'sales':

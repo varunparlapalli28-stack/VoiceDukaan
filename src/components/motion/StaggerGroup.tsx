@@ -6,7 +6,6 @@ import {
   MOTION_DURATION,
   MOTION_EASING,
   MOTION_STAGGER,
-  VIEWPORT_ONCE,
 } from '../../lib/motionConfig';
 
 interface StaggerGroupProps {
@@ -32,8 +31,7 @@ export function StaggerGroup({
     <motion.div
       className={className}
       initial="hidden"
-      whileInView="visible"
-      viewport={VIEWPORT_ONCE}
+      animate="visible"
       variants={{
         hidden: {},
         visible: {

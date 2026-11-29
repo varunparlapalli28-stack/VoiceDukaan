@@ -5,6 +5,7 @@ import { api } from '../lib/api';
 
 export type PageRoute =
   | 'dashboard'
+  | 'showcase'
   | 'voice'
   | 'sales'
   | 'expenses'

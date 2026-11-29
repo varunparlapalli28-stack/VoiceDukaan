@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   BarChart3,
@@ -11,6 +11,7 @@ import {
   ReceiptIndianRupee,
   Settings,
   ShoppingBag,
+  Sparkles,
   Store,
 } from 'lucide-react';
 import type { AppLanguage } from '@shared/types';
@@ -34,6 +35,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activePage]);
+
   useScrollProgress((telemetry) => {
     const bar = progressBarRef.current;
     if (!bar || reducedMotion) return;
@@ -43,6 +48,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
   const navItems: Array<{ id: PageRoute; label: string; icon: React.ReactNode }> = [
     { id: 'dashboard', label: t.nav.dashboard, icon: <LayoutDashboard className="h-5 w-5" /> },
+    { id: 'showcase', label: t.nav.showcase, icon: <Sparkles className="h-5 w-5" /> },
     { id: 'voice', label: t.nav.voice, icon: <Mic className="h-5 w-5" /> },
     { id: 'sales', label: t.nav.sales, icon: <ShoppingBag className="h-5 w-5" /> },
     { id: 'expenses', label: t.nav.expenses, icon: <ReceiptIndianRupee className="h-5 w-5" /> },
@@ -52,7 +58,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
     { id: 'settings', label: t.nav.settings, icon: <Settings className="h-5 w-5" /> },
   ];
 
-  const mobileNavItems = navItems.slice(0, 5);
+  const mobileNavItems = [navItems[0], navItems[1], navItems[2], navItems[3], navItems[5]];
 
   return (
     <div className="min-h-screen flex bg-[#F7F8F2] text-[#0F1F18]">
@@ -155,6 +161,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center gap-2 shrink-0">
             <div className="flex lg:hidden items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setActivePage('expenses')}
+                aria-label="Expenses"
+                className={`vd-press rounded-lg p-2 ${
+                  activePage === 'expenses' ? 'bg-[#12372A] text-white' : 'text-[#4A5D54]'
+                }`}
+              >
+                <ReceiptIndianRupee className="h-4 w-4" />
+              </button>
               <button
                 type="button"
                 onClick={() => setActivePage('inventory')}

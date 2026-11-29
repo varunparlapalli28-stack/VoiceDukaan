@@ -4,6 +4,7 @@ export interface UiStrings {
   tagline: string;
   nav: {
     dashboard: string;
+    showcase: string;
     voice: string;
     sales: string;
     expenses: string;
@@ -65,6 +66,7 @@ export const UI_TRANSLATIONS: Record<AppLanguage, UiStrings> = {
     tagline: 'మీ మాటతో మీ వ్యాపారం నడపండి',
     nav: {
       dashboard: 'డాష్‌బోర్డ్',
+      showcase: 'స్టోరీ షోకేస్',
       voice: 'వాయిస్ అసిస్టెంట్',
       sales: 'అమ్మకాలు',
       expenses: 'ఖర్చులు',
@@ -124,6 +126,7 @@ export const UI_TRANSLATIONS: Record<AppLanguage, UiStrings> = {
     tagline: 'Run Your Business With Your Voice.',
     nav: {
       dashboard: 'Dashboard',
+      showcase: 'Story Showcase',
       voice: 'Voice Assistant',
       sales: 'Sales',
       expenses: 'Expenses',
@@ -183,6 +186,7 @@ export const UI_TRANSLATIONS: Record<AppLanguage, UiStrings> = {
     tagline: 'अपनी आवाज़ से अपना व्यापार चलाएं',
     nav: {
       dashboard: 'डैशबोर्ड',
+      showcase: 'स्टोरी शोकेस',
       voice: 'वॉइस असिस्टेंट',
       sales: 'बिक्री',
       expenses: 'खर्च',

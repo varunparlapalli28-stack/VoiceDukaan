@@ -29,7 +29,7 @@ VoiceDukaan is a voice-first business management application designed for Indian
 
 ## Tech Stack
 
-- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide React, Recharts
+- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS v4, Framer Motion, GSAP + ScrollTrigger, Lenis, Three.js (WebGL), Lucide React, Recharts
 - **Backend**: Node.js 24, Express, TypeScript, Zod validation
 - **Database**: SQLite (`node:sqlite` `DatabaseSync`) with WAL mode, integer paise currency precision, parameterized SQL, and persistent volume support
 - **Voice**: Web Speech API (`SpeechRecognition`), Speech Synthesis API, rule-based multilingual parser + optional Gemini API integration

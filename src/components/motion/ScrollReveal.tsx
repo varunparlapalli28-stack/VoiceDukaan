@@ -1,12 +1,7 @@
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
-import {
-  MOTION_DISTANCE,
-  MOTION_DURATION,
-  MOTION_EASING,
-  VIEWPORT_ONCE,
-} from '../../lib/motionConfig';
+import { MOTION_DISTANCE, MOTION_DURATION, MOTION_EASING } from '../../lib/motionConfig';
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -17,6 +12,10 @@ interface ScrollRevealProps {
   scaleFrom?: number;
 }
 
+/**
+ * Mount-safe reveal wrapper: always animates deterministically to opacity 1
+ * on mount so route-swapped forms, tables, and cards are never left invisible.
+ */
 export function ScrollReveal({
   children,
   className,
@@ -38,8 +37,7 @@ export function ScrollReveal({
     <motion.div
       className={className}
       initial={{ opacity: 0, y: initialY, scale: scaleFrom }}
-      whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={VIEWPORT_ONCE}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{
         duration: MOTION_DURATION.card,
         delay,

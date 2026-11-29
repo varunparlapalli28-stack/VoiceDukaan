@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMotionPreference } from '../../hooks/useMotionPreference';
-import { MOTION_DAMPING } from '../../lib/motionConfig';
-import { createRafLoop, damp } from '../../lib/motionUtilities';
 
 interface AnimatedCounterProps {
   value: number;
@@ -10,9 +8,8 @@ interface AnimatedCounterProps {
 }
 
 /**
- * Smoothly interpolates numeric KPI values using exponential dampening
- * and snaps cleanly to the exact database target once within epsilon.
- * Avoids replaying full zero-to-target animation on unrelated re-renders.
+ * Deterministic 450ms eased counter that transitions smoothly from the previous
+ * displayed figure to the exact database target without resetting on re-renders.
  */
 export function AnimatedCounter({
   value,
@@ -22,40 +19,47 @@ export function AnimatedCounter({
   const { reducedMotion } = useMotionPreference();
   const [displayValue, setDisplayValue] = useState<number>(value);
   const currentRef = useRef<number>(0);
-  const initializedRef = useRef<boolean>(false);
+  const mountedRef = useRef<boolean>(false);
 
   useEffect(() => {
     if (reducedMotion) {
       currentRef.current = value;
-      initializedRef.current = true;
+      mountedRef.current = true;
       setDisplayValue(value);
       return;
     }
 
-    if (!initializedRef.current) {
-      currentRef.current = 0;
-      initializedRef.current = true;
+    const from = mountedRef.current ? currentRef.current : Math.round(value * 0.65);
+    mountedRef.current = true;
+    const to = value;
+    if (from === to) {
+      setDisplayValue(to);
+      return;
     }
 
-    const epsilon = Math.max(1, Math.abs(value) * 0.002);
-    const loop = createRafLoop((dt) => {
-      const next = damp(
-        currentRef.current,
-        value,
-        MOTION_DAMPING.counterLambda,
-        dt,
-        epsilon,
-      );
-      currentRef.current = next;
-      setDisplayValue(Math.round(next));
-      if (next === value) {
-        return false; // stop loop cleanly at rest
-      }
-      return true;
-    });
+    const durationMs = 420;
+    const startTs = performance.now();
+    let rafId: number | null = null;
 
-    loop.start();
-    return () => loop.stop();
+    const tick = (now: number) => {
+      const t = Math.min((now - startTs) / durationMs, 1);
+      // Expo-out ease
+      const eased = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+      const next = Math.round(from + (to - from) * eased);
+      currentRef.current = next;
+      setDisplayValue(next);
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        currentRef.current = to;
+        setDisplayValue(to);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
   }, [value, reducedMotion]);
 
   return <span className={className}>{formatter(displayValue)}</span>;

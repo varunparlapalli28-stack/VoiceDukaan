@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Mic, MicOff, Send, Sparkles, X } from 'lucide-react';
+import { Mic, MicOff, Send, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useVoice } from '../context/VoiceContext';
 import { useMotionPreference } from '../hooks/useMotionPreference';
@@ -8,7 +8,7 @@ import { AudioWaveform } from './motion/AudioWaveform';
 import { TransactionPreviewCard } from './TransactionPreviewCard';
 
 export function VoiceDock() {
-  const { t, setActivePage } = useApp();
+  const { t, activePage, setActivePage } = useApp();
   const { reducedMotion } = useMotionPreference();
   const {
     voiceState,
@@ -27,34 +27,31 @@ export function VoiceDock() {
 
   const isListening = voiceState === 'listening';
 
+  // Keep dedicated Voice Assistant console unobstructed when active
+  if (activePage === 'voice') {
+    return null;
+  }
+
   return (
     <>
-      {/* Persistent Floating / Bottom-right Voice Bar */}
-      <div className="fixed bottom-20 lg:bottom-5 right-4 lg:right-6 z-40 flex items-center gap-2.5">
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(!drawerOpen)}
-          className="vd-press hidden sm:inline-flex items-center gap-2 rounded-full border border-[#E2E8DF] bg-white px-4 py-2.5 text-xs font-semibold text-[#12372A] shadow-md hover:border-[#16A34A] cursor-pointer"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-[#16A34A]" />
-          {pendingDraft ? 'Pending Confirmation' : t.nav.voice}
-        </button>
-
+      {/* Compact Persistent Floating Mic Trigger (non-overlapping) */}
+      <div className="fixed bottom-20 lg:bottom-5 right-4 lg:right-5 z-40 flex items-center gap-2">
         <motion.button
           type="button"
           whileTap={reducedMotion ? undefined : { scale: 0.93 }}
-          whileHover={reducedMotion ? undefined : { scale: 1.04 }}
+          whileHover={reducedMotion ? undefined : { scale: 1.05 }}
           transition={{ duration: 0.16, ease: MOTION_EASING.tactile }}
           onClick={() => {
-            setDrawerOpen(true);
+            setDrawerOpen(!drawerOpen);
             if (isListening) {
               stopListening();
-            } else if (speechSupported) {
+            } else if (!drawerOpen && speechSupported) {
               startListening();
             }
           }}
           aria-label="Persistent voice assistant microphone"
-          className={`relative flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-colors cursor-pointer ${
+          title={pendingDraft ? 'Pending confirmation — open Voice Assistant' : t.nav.voice}
+          className={`relative flex h-13 w-13 items-center justify-center rounded-full shadow-lg transition-colors cursor-pointer ${
             isListening
               ? 'bg-[#16A34A] text-white ring-4 ring-[#16A34A]/30'
               : 'bg-[#12372A] text-white hover:bg-[#0d291f]'
