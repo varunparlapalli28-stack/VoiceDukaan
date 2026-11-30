@@ -4,6 +4,9 @@
   "private": true,
   "description": "VoiceDukaan — Run Your Business With Your Voice. Voice-first business management for Indian kirana stores and small retailers.",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "concurrently -n API,WEB -c green,cyan \"tsx watch server/index.ts\" \"vite\"",
     "build": "vite build && tsc -p tsconfig.server.json",

@@ -22,8 +22,10 @@ export function getNowIso(): string {
 }
 
 export function createDatabase(dbPath?: string): DatabaseSync {
-  const resolvedPath =
-    dbPath ?? process.env.DB_PATH ?? path.resolve(process.cwd(), 'data', 'voicedukaan.db');
+  const defaultPath = process.env.VERCEL
+    ? path.join('/tmp', 'voicedukaan.db')
+    : path.resolve(process.cwd(), 'data', 'voicedukaan.db');
+  const resolvedPath = dbPath ?? process.env.DB_PATH ?? defaultPath;
 
   if (resolvedPath !== ':memory:') {
     const dir = path.dirname(resolvedPath);
